@@ -1,36 +1,42 @@
-import React from 'react';
-import {Platform, StatusBar, StyleSheet, Text, View} from 'react-native';
 
-const TOP_INSET =
-  Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) : 44;
+import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
+import Login from './Login';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Home from './Home';
+import { getAuth, onAuthStateChanged } from '@react-native-firebase/auth';
+import { User } from '@react-native-firebase/app/dist/module/internal/web/firebaseAuth';
+
+
 
 export default function App() {
+
+  const [initializing, setInitializing] = useState(true);
+  const [user, setUser] = useState<User|null>(null);
+  function handleAuthStateChanged(nextUser:User) {
+    setUser(nextUser);
+    if (initializing) {
+      setInitializing(false);
+    }
+  }
+  useEffect(() => {
+    const subscriber = onAuthStateChanged(getAuth(), handleAuthStateChanged);
+    return subscriber; // unsubscribe on unmount
+  }, []);
+
+  if (initializing) return null;
+  if (!user) {
+    return (
+      <View>
+        <Login/>
+      </View>
+    );
+  }
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
-      <Text style={styles.title}>CSW 434 Final Exam</Text>
-      <Text style={styles.subtitle}>
-        Initial React Native Android project is ready. Start coding in App.tsx.
-      </Text>
-    </View>
+    <SafeAreaProvider>
+      <Home user={user}/>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    paddingTop: TOP_INSET + 24,
-    paddingHorizontal: 24,
-    gap: 12,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#111111',
-  },
-  subtitle: {
-    fontSize: 15,
-    color: '#444444',
-  },
-});
+
