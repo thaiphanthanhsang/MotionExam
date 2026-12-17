@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "353575306665",
+    "project_id": "motionexam-41bfc",
+    "storage_bucket": "motionexam-41bfc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:353575306665:android:689c78a4767be5fa4a30b8",
+        "android_client_info": {
+          "package_name": "com.motionexam"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "353575306665-h18tdph2mcsajb3g7ge93kb2nbqs5pqo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motionexam",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "353575306665-jln61fik64iqffs4isdu2jprv91hkbae.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8nZLrm_tW4Pue2aFZEEYVeKbt8BrJXO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "353575306665-jln61fik64iqffs4isdu2jprv91hkbae.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
